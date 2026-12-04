@@ -102,6 +102,17 @@ export const builtWithInfusion = {
 
 export const experience = [
   {
+    role: "Engineering Intern",
+    company: "Amplien SAS · Paris, France (Remote)",
+    date: "Dec 2026 – present",
+    stack: ["Elixir", "Phoenix", "LiveView", "PostgreSQL"],
+    points: [
+      "Developing features for a live production web platform in Elixir, Phoenix and LiveView, shipped through pull requests and code review.",
+      "Investigating and resolving customer-reported issues on the live product.",
+      "Helping run and monitor the product's cloud infrastructure, deployments and backups.",
+    ],
+  },
+  {
     role: "Software Developer Intern",
     company: "Robotics data startup",
     date: "Aug 2026 – present",
