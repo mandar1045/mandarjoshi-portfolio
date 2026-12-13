@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
-import { structuredData } from "@/lib/structured-data";
+import { JsonLd } from "@/components/JsonLd";
+import { feed } from "@/lib/seo";
+import { siteData } from "@/lib/structured-data";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500", "600", "700", "800"] });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", weight: ["400", "500"] });
@@ -12,9 +14,9 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mandarjoshi.me"),
-  title: "Mandar Joshi · Software Engineer",
+  title: { default: "Mandar Joshi · Software Engineer", template: "%s · Mandar Joshi" },
   description,
-  alternates: { canonical: "/" },
+  alternates: { types: feed },
   icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "Mandar Joshi · Software Engineer",
@@ -36,10 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
-        />
+        <JsonLd data={siteData} />
         {children}
         <Script src="/js/app.js" strategy="afterInteractive" />
       </body>

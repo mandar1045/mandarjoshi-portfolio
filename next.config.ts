@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Pages that rebuild hourly read content/ at runtime, so ship it with them.
+  outputFileTracingIncludes: { "/*": ["./content/**/*"] },
   // Pages from earlier versions of the site, kept so old links still land.
   async redirects() {
     return [

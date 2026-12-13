@@ -1,12 +1,37 @@
 # mandarjoshi.me
 
-My personal site, built with Next.js and deployed on Vercel. It's one server-rendered page, a
-stylesheet, and a small script that only adds animations.
+My personal site, built with Next.js and deployed on Vercel: the homepage, a page for each library
+(`/stampede`, `/infusion`, `/twilio`) and a blog, plus a stylesheet and a small script that only
+adds animations.
 
 The open source section is built from the GitHub and Hex APIs. `lib/github.ts` fetches merged and
 open PRs, issue counts, the contribution calendar and Stampede stats; Next.js caches the page and
 rebuilds it at most once an hour. If GitHub can't be reached or rate-limits a request, that piece
 falls back to `lib/data/snapshot.json`, so the page always renders.
+
+## Writing a post
+
+Add a Markdown file to `content/blog/`. Its name becomes the URL, so
+`content/blog/my-post.md` is served at `/blog/my-post`. It starts with a frontmatter block:
+
+```md
+---
+title: How I load tested one Phoenix server with 2 million concurrent users
+description: One or two sentences. This is what search results and link previews show.
+date: 2026-12-13
+tags: Elixir, Phoenix, Load testing
+project: stampede
+---
+```
+
+`project` (optional) links the post and a library page both ways: `stampede`, `infusion` or
+`twilio`. `updated: YYYY-MM-DD` marks an edit, and `draft: true` keeps a post out of the built
+site while still showing it in `npm run dev`. Images go in `public/images/` and are linked as
+`/images/...`.
+
+The blog index, the homepage's "From the blog" section, `/blog/rss.xml`, `/sitemap.xml` and each
+post's link preview image all pick the post up on the next deploy. The library pages' long-form
+text lives the same way in `content/projects/`.
 
 ## Visitor log
 
@@ -40,7 +65,12 @@ npm run snapshot   # refresh lib/data/snapshot.json (set GITHUB_TOKEN to avoid r
 
 | Path | What |
 | --- | --- |
-| `app/page.tsx` | The page |
+| `app/page.tsx` | The homepage |
+| `app/stampede/`, `app/infusion/`, `app/twilio/` | Library pages, with their text in `content/projects/` |
+| `app/blog/` | The blog index, posts and RSS feed, from `content/blog/` |
+| `components/Libraries.tsx` | The library showcases, shared by the homepage and library pages |
+| `lib/content.ts` | Reads and renders the Markdown in `content/` |
+| `lib/seo.ts`, `lib/structured-data.ts`, `lib/og.tsx` | Page metadata, schema.org data and link preview images |
 | `app/globals.css` | All styles, light and dark themes |
 | `public/js/app.js` | Scroll reveals, count-ups, rotating phrase, clock, nav highlight |
 | `lib/profile.ts` | Bio, experience, projects, the Stampede write-up |
