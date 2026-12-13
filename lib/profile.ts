@@ -23,7 +23,7 @@ export const library = {
   docs: "https://stampede.hexdocs.pm",
   tags: ["Elixir", "Phoenix", "LiveView", "WebSockets", "BEAM"],
   results: [
-    { target: "Stock Phoenix with Channels", machine: "16 cores, 128 GB", held: "2M", unit: "concurrent users" },
+    { target: "Stock Phoenix with Channels", machine: "16 cores, 128 GB", held: "2M", unit: "concurrent users tested" },
     { target: "Stock Phoenix with Channels", machine: "4 cores, 32 GB", held: "600K", unit: "concurrent users" },
     {
       target: "Real Phoenix product, 100 users per channel",
