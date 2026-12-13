@@ -90,7 +90,7 @@ You get the server's schedulers, memory, processes, run queue and longest messag
     queries. The app's schedulers were only 16% busy, so the database was the limit, not the app.
 ```
 
-With `--profile` it also samples the busiest processes' stacks and names the functions their work went to, with the line of your code that called them. Every Ecto query is timed by its SQL, so an N+1 query shows up as the query that ran 20 times per request.
+With `--profile` it also samples the busiest processes' stacks and names the functions their work went to, with the line of your code that called them. Every Ecto query is timed by its SQL, so an N+1 query shows up as the query that ran 20 times per request. [My load test found an N+1 query and named the line of code](/blog/finding-an-n-plus-1-query-with-a-load-test) walks through one.
 
 ## Check every message arrived
 
@@ -100,7 +100,7 @@ Fast isn't enough for a chat: every message has to reach everyone. Add `track: t
 :ok = Stampede.Channels.cast(socket, room, "shout", %{body: "hello"}, track: true)
 ```
 
-`{"delivery.lost", count: 0}` as a threshold fails the run if one goes missing.
+`{"delivery.lost", count: 0}` as a threshold fails the run if one goes missing. With `--chaos`, Stampede also breaks parts of your app while it's under load, such as splitting two nodes or killing one, and says what users saw: [I broke my Phoenix cluster on purpose](/blog/chaos-testing-phoenix-cluster) has what it found.
 
 ![The HTML report of 100,000 users with every message checked: 78,550,968 messages, 0 lost, delivery p95 1.15ms](/images/stampede/report-delivery-100k.png)
 
@@ -142,7 +142,7 @@ These ran on AWS with stock settings, and every user behaved like a real client:
 
 ![The dashboard at 2,000,000 users in the test, with the server's own CPU, memory and processes](/images/stampede/dashboard-2m.png)
 
-I wrote up the 2,000,000-user test, and what it took to get there, in [How I load tested one Phoenix server with 2 million concurrent users](/blog/load-testing-phoenix-2-million-concurrent-users).
+I wrote up the 2,000,000-user test, and what it took to get there, in [How I load tested one Phoenix server with 2 million concurrent users](/blog/load-testing-phoenix-2-million-concurrent-users). The chat app on Postgres went from 40,000 users to 300,000 once its pool and Postgres were tuned, which is in [From 40,000 to 300,000 chat users](/blog/phoenix-postgres-chat-40000-to-300000-users).
 
 ## What it speaks
 
