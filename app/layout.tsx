@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: "Open source work on Supabase, FOSSology and Elixir, plus Stampede, a load-testing library for Phoenix, and Infusion, an Elixir SDK generator.",
     url: "https://mandarjoshi.me",
     type: "website",
-    images: [{ url: "/images/profile.jpg", width: 400, height: 400, alt: "Mandar Joshi" }],
+    images: [{ url: "/images/profile.jpg", width: 800, height: 800, alt: "Mandar Joshi" }],
   },
   twitter: {
     card: "summary",
