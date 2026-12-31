@@ -109,7 +109,7 @@ export default async function Home() {
 
             <figure className="hero-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/profile.jpg" alt="Mandar Joshi" width={800} height={800} />
+              <img src="/images/profile.jpg" alt="Mandar Joshi" width={610} height={610} />
               <figcaption>
                 <span className="status-dot" />
                 {profile.badge}
